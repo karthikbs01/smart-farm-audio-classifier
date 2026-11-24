@@ -1,0 +1,165 @@
+{
+  "feature_model": "microsoft/wavlm-base-plus",
+  "embedding_size": 1536,
+  "embedding_method": "concatenated temporal mean and standard deviation of last hidden states",
+  "classes": [
+    "agricultural_machinery",
+    "bird_sound",
+    "cow",
+    "dog_bark",
+    "human_voice"
+  ],
+  "selected_C": 0.01,
+  "metrics": {
+    "train": {
+      "accuracy": 0.9899425287356322,
+      "log_loss": 0.09316945922485136
+    },
+    "validation": {
+      "accuracy": 0.8979591836734694,
+      "log_loss": 0.3735976212725303
+    },
+    "test": {
+      "accuracy": 0.8636363636363636,
+      "log_loss": 0.42772291609214447
+    }
+  },
+  "validation_C_search": [
+    {
+      "C": 0.01,
+      "validation_accuracy": 0.8979591836734694,
+      "validation_log_loss": 0.3735976212725303
+    },
+    {
+      "C": 0.1,
+      "validation_accuracy": 0.891156462585034,
+      "validation_log_loss": 0.42109909598639933
+    },
+    {
+      "C": 1.0,
+      "validation_accuracy": 0.8979591836734694,
+      "validation_log_loss": 0.4885979323246436
+    },
+    {
+      "C": 10.0,
+      "validation_accuracy": 0.891156462585034,
+      "validation_log_loss": 0.9607816217507977
+    },
+    {
+      "C": 100.0,
+      "validation_accuracy": 0.891156462585034,
+      "validation_log_loss": 1.1059872388309835
+    }
+  ],
+  "split_counts": {
+    "train": 696,
+    "validation": 147,
+    "test": 132
+  },
+  "split_counts_by_class": {
+    "train": {
+      "agricultural_machinery": 122,
+      "bird_sound": 140,
+      "cow": 154,
+      "dog_bark": 140,
+      "human_voice": 140
+    },
+    "validation": {
+      "agricultural_machinery": 27,
+      "bird_sound": 30,
+      "cow": 30,
+      "dog_bark": 30,
+      "human_voice": 30
+    },
+    "test": {
+      "agricultural_machinery": 26,
+      "bird_sound": 30,
+      "cow": 16,
+      "dog_bark": 30,
+      "human_voice": 30
+    }
+  },
+  "test_classification_report": {
+    "agricultural_machinery": {
+      "precision": 0.8518518518518519,
+      "recall": 0.8846153846153846,
+      "f1-score": 0.8679245283018868,
+      "support": 26.0
+    },
+    "bird_sound": {
+      "precision": 0.8461538461538461,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.7857142857142857,
+      "support": 30.0
+    },
+    "cow": {
+      "precision": 0.8,
+      "recall": 0.75,
+      "f1-score": 0.7741935483870968,
+      "support": 16.0
+    },
+    "dog_bark": {
+      "precision": 0.9310344827586207,
+      "recall": 0.9,
+      "f1-score": 0.9152542372881356,
+      "support": 30.0
+    },
+    "human_voice": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 30.0
+    },
+    "accuracy": 0.8636363636363636,
+    "macro avg": {
+      "precision": 0.857236607581435,
+      "recall": 0.8535897435897436,
+      "f1-score": 0.8532327045536657,
+      "support": 132.0
+    },
+    "weighted avg": {
+      "precision": 0.8634703312864233,
+      "recall": 0.8636363636363636,
+      "f1-score": 0.8611704385789616,
+      "support": 132.0
+    }
+  },
+  "test_confusion_matrix": [
+    [
+      23,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      3,
+      22,
+      2,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      12,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      27,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      30
+    ]
+  ],
+  "training_duration_seconds": 3.587
+}
