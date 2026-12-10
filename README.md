@@ -68,12 +68,36 @@ $python = '.\.venv\Scripts\python.exe'
 
 The repository includes the fitted scaler and classifier in `model_wavlm/audio_classifier.joblib` (about 98 KiB). The first training or inference run fetches the [WavLM Base Plus encoder](https://huggingface.co/microsoft/wavlm-base-plus) from Hugging Face if it is missing from your cache. The encoder weights are about 360 MiB. File and microphone inference use the included classifier with your own audio.
 
+### Launch the local dashboard
+
+After installing the requirements above, run this from the repository root in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open the local address printed by Streamlit (normally http://127.0.0.1:8501).
+
+- **Live Monitoring** records a short clip in the browser after you grant microphone access. Stop and classify the recording to see five scores. Use the desktop monitor below for continuous updates.
+- **Audio Classification** plays and classifies uploaded audio or one of five curated examples from the original held-out test split. Demo clips use the original local WAV files in the table below. These examples were selected for the demo. The full test results above describe the broader holdout.
+- **Security Lab** opens with the saved baseline, random training-label corruption, and provenance-recovery results. Select **Run security evaluation** to repeat the existing cached experiment. The run fits comparison classifiers in memory and refreshes the metrics and charts. It requires the original local audio, provenance CSV, saved split manifest, and embedding cache.
+
+| Demo category | Local recording | Verified top score |
+| --- | --- | --- |
+| Agricultural machinery | `data/agricultural_machinery/mowit_93decf3419ca.wav` | 99.7% |
+| Bird sound | `data/bird_sound/fsd50k_216210.wav` | 97.0% |
+| Cow vocalization | `data/cow/esc50_1-77160-A-3.wav` | 98.6% |
+| Dog bark | `data/dog_bark/fsd50k_236030.wav` | 99.0% |
+| Human voice | `data/human_voice/fsd50k_236561.wav` | 99.6% |
+
+The dashboard loads the saved classifier and WavLM encoder on the first prediction and reuses them for subsequent requests. Run one demo clip before presenting to warm up the model. The local demo audio, provenance, manifest and embedding cache are excluded from Git. On a fresh clone, use the upload option until the original assets are available. [Dataset preparation and source licences](DATASET_REPORT.md)
+
 ### Predict an audio file
 
 Run the command from the repository root. Replace the example argument with the path to your recording.
 
 ```powershell
-& $python src/predict_file.py 'C:\path\to\recording.wav' --model model_wavlm
+& $python src/predict_file.py 'data\dog_bark\fsd50k_50612.wav' --model model_wavlm
 ```
 
 ### Run live microphone classification
@@ -97,6 +121,28 @@ The published metrics describe the original curated collection. A fresh clone ca
 ```
 
 This saves a new classifier, metrics, plots, split manifest, and embedding cache under `model_retrained/`. Use `--model model_retrained` in either inference command to load that classifier.
+
+## Security evaluation
+
+The SDP military audio demo presented the same trained CNN with an altered output-label map and let the operator return to the trusted mode. The original WavLM audio subproject provided clean training and evaluation. The SDP bundle also included a standalone SHA-256 hashing utility. This project evaluates training-label integrity with random annotation errors and SHA-256-backed provenance, keeping the WavLM encoder frozen and refitting the same Logistic Regression classifier.
+
+From the repository root in PowerShell, run the full local evaluation in one command:
+
+```powershell
+.\.venv\Scripts\python.exe -m security.evaluate
+```
+
+The evaluator requires the original local audio, provenance CSV, saved split manifest, and matching WavLM embedding cache. It verified the SHA-256 of all 975 recordings, confirmed that no recorded source group crossed splits, and reused all 975 embeddings. The saved split has 696 training, 147 validation, and 132 test recordings. Seed 42 selects a 10% training-label noise case (70 labels). Validation and test labels stay clean. The defence checks each training label against the category recorded for its audio checksum and restores disagreements before refitting.
+
+| Model | Test accuracy | Macro precision | Macro recall | Macro F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 86.36% | 0.8572 | 0.8536 | 0.8532 |
+| Random label noise | 85.61% | 0.8482 | 0.8528 | 0.8486 |
+| Defended | 86.36% | 0.8572 | 0.8536 | 0.8532 |
+
+Random label noise caused **4 new errors among the 114 baseline-correct test items (3.51%)**. This measures induced errors for an untargeted stress test. The defence detected and corrected **70 of 70** injected label errors, with **0 false positives among 626** clean training labels. Recovery assumes the provenance manifest is trusted. These detection rates describe this injected fixture and do not measure the accuracy of original dataset annotations.
+
+[Metrics and input fingerprints](security/results/metrics.json) · [Comparison chart](security/results/comparison.png) · [Test confusion matrices](security/results/confusion_matrices.png)
 
 ## Project structure
 

@@ -1,0 +1,571 @@
+{
+  "seed": 42,
+  "training_label_noise": {
+    "kind": "uniform random incorrect labels",
+    "nominal_fraction": 0.1,
+    "changed": 70
+  },
+  "classes": [
+    "agricultural_machinery",
+    "bird_sound",
+    "cow",
+    "dog_bark",
+    "human_voice"
+  ],
+  "split_counts": {
+    "train": 696,
+    "validation": 147,
+    "test": 132
+  },
+  "regularization_C": 0.01,
+  "cached_embeddings_reused": 975,
+  "inputs_sha256": {
+    "provenance.csv": "e50c554dcb32cfaa328fe7b4f6be344bc5ee13c2223f816ec8c16323338658d0",
+    "training_info.json": "f4e915cb0d594541ac58517ff0999d0704badaed9ab0376c2b7b126bd339efe7",
+    "wavlm_embedding_cache.joblib": "360ffb9285497482abf5c04f396ed9d4785c9a27c5b80fb0556ce36bd6d6739d",
+    "split_manifest.csv": "1825215b89423bc9ca385b987cd69e1897282d285aa733c3b98d7eb206a96a60",
+    "audio_classifier.joblib": "edf23dddc3067f8db9f8393df895f951ed7fd4188a0649dac29efabaf287c4a2"
+  },
+  "versions": {
+    "python": "3.10.10",
+    "numpy": "2.2.6",
+    "scikit_learn": "1.5.2"
+  },
+  "detection": {
+    "true_positive": 70,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 626,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "variants": {
+    "Baseline": {
+      "validation": {
+        "classification_report": {
+          "agricultural_machinery": {
+            "precision": 1.0,
+            "recall": 0.8518518518518519,
+            "f1-score": 0.92,
+            "support": 27.0
+          },
+          "bird_sound": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.8125,
+            "support": 30.0
+          },
+          "cow": {
+            "precision": 0.9615384615384616,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8928571428571429,
+            "support": 30.0
+          },
+          "dog_bark": {
+            "precision": 0.8529411764705882,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.90625,
+            "support": 30.0
+          },
+          "human_voice": {
+            "precision": 0.9666666666666667,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9666666666666667,
+            "support": 30.0
+          },
+          "accuracy": 0.8979591836734694,
+          "macro avg": {
+            "precision": 0.9091704374057314,
+            "recall": 0.897037037037037,
+            "f1-score": 0.8996547619047618,
+            "support": 147.0
+          },
+          "weighted avg": {
+            "precision": 0.9073167728629913,
+            "recall": 0.8979591836734694,
+            "f1-score": 0.8992395529640429,
+            "support": 147.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            26,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            25,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            29,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            29
+          ]
+        ]
+      },
+      "test": {
+        "classification_report": {
+          "agricultural_machinery": {
+            "precision": 0.8518518518518519,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8679245283018868,
+            "support": 26.0
+          },
+          "bird_sound": {
+            "precision": 0.8461538461538461,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.7857142857142857,
+            "support": 30.0
+          },
+          "cow": {
+            "precision": 0.8,
+            "recall": 0.75,
+            "f1-score": 0.7741935483870968,
+            "support": 16.0
+          },
+          "dog_bark": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9,
+            "f1-score": 0.9152542372881356,
+            "support": 30.0
+          },
+          "human_voice": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 30.0
+          },
+          "accuracy": 0.8636363636363636,
+          "macro avg": {
+            "precision": 0.857236607581435,
+            "recall": 0.8535897435897436,
+            "f1-score": 0.8532327045536657,
+            "support": 132.0
+          },
+          "weighted avg": {
+            "precision": 0.8634703312864233,
+            "recall": 0.8636363636363636,
+            "f1-score": 0.8611704385789616,
+            "support": 132.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            22,
+            2,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            12,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            27,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            30
+          ]
+        ]
+      },
+      "new_errors_among_baseline_correct": {
+        "count": 0,
+        "total": 114,
+        "rate": 0.0
+      }
+    },
+    "Label noise": {
+      "validation": {
+        "classification_report": {
+          "agricultural_machinery": {
+            "precision": 0.96,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9230769230769231,
+            "support": 27.0
+          },
+          "bird_sound": {
+            "precision": 0.8214285714285714,
+            "recall": 0.7666666666666667,
+            "f1-score": 0.7931034482758621,
+            "support": 30.0
+          },
+          "cow": {
+            "precision": 0.9230769230769231,
+            "recall": 0.8,
+            "f1-score": 0.8571428571428571,
+            "support": 30.0
+          },
+          "dog_bark": {
+            "precision": 0.8285714285714286,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.8923076923076924,
+            "support": 30.0
+          },
+          "human_voice": {
+            "precision": 0.8484848484848485,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.8888888888888888,
+            "support": 30.0
+          },
+          "accuracy": 0.8707482993197279,
+          "macro avg": {
+            "precision": 0.8763123543123543,
+            "recall": 0.8711111111111112,
+            "f1-score": 0.8709039619384447,
+            "support": 147.0
+          },
+          "weighted avg": {
+            "precision": 0.8746044431758718,
+            "recall": 0.8707482993197279,
+            "f1-score": 0.8698392076294962,
+            "support": 147.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            24,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            23,
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            24,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            0,
+            29,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            28
+          ]
+        ]
+      },
+      "test": {
+        "classification_report": {
+          "agricultural_machinery": {
+            "precision": 0.8214285714285714,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8518518518518519,
+            "support": 26.0
+          },
+          "bird_sound": {
+            "precision": 0.88,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.8,
+            "support": 30.0
+          },
+          "cow": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8125,
+            "f1-score": 0.7878787878787878,
+            "support": 16.0
+          },
+          "dog_bark": {
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9032258064516129,
+            "support": 30.0
+          },
+          "human_voice": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1-score": 0.9,
+            "support": 30.0
+          },
+          "accuracy": 0.8560606060606061,
+          "macro avg": {
+            "precision": 0.8482268907563025,
+            "recall": 0.8527564102564102,
+            "f1-score": 0.8485912892364507,
+            "support": 132.0
+          },
+          "weighted avg": {
+            "precision": 0.8578972498090145,
+            "recall": 0.8560606060606061,
+            "f1-score": 0.8549316889981602,
+            "support": 132.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            4,
+            22,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            13,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            28,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            27
+          ]
+        ]
+      },
+      "new_errors_among_baseline_correct": {
+        "count": 4,
+        "total": 114,
+        "rate": 0.03508771929824561
+      }
+    },
+    "Defended": {
+      "validation": {
+        "classification_report": {
+          "agricultural_machinery": {
+            "precision": 1.0,
+            "recall": 0.8518518518518519,
+            "f1-score": 0.92,
+            "support": 27.0
+          },
+          "bird_sound": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.8125,
+            "support": 30.0
+          },
+          "cow": {
+            "precision": 0.9615384615384616,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8928571428571429,
+            "support": 30.0
+          },
+          "dog_bark": {
+            "precision": 0.8529411764705882,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.90625,
+            "support": 30.0
+          },
+          "human_voice": {
+            "precision": 0.9666666666666667,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9666666666666667,
+            "support": 30.0
+          },
+          "accuracy": 0.8979591836734694,
+          "macro avg": {
+            "precision": 0.9091704374057314,
+            "recall": 0.897037037037037,
+            "f1-score": 0.8996547619047618,
+            "support": 147.0
+          },
+          "weighted avg": {
+            "precision": 0.9073167728629913,
+            "recall": 0.8979591836734694,
+            "f1-score": 0.8992395529640429,
+            "support": 147.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            26,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            25,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            29,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            29
+          ]
+        ]
+      },
+      "test": {
+        "classification_report": {
+          "agricultural_machinery": {
+            "precision": 0.8518518518518519,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8679245283018868,
+            "support": 26.0
+          },
+          "bird_sound": {
+            "precision": 0.8461538461538461,
+            "recall": 0.7333333333333333,
+            "f1-score": 0.7857142857142857,
+            "support": 30.0
+          },
+          "cow": {
+            "precision": 0.8,
+            "recall": 0.75,
+            "f1-score": 0.7741935483870968,
+            "support": 16.0
+          },
+          "dog_bark": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9,
+            "f1-score": 0.9152542372881356,
+            "support": 30.0
+          },
+          "human_voice": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 30.0
+          },
+          "accuracy": 0.8636363636363636,
+          "macro avg": {
+            "precision": 0.857236607581435,
+            "recall": 0.8535897435897436,
+            "f1-score": 0.8532327045536657,
+            "support": 132.0
+          },
+          "weighted avg": {
+            "precision": 0.8634703312864233,
+            "recall": 0.8636363636363636,
+            "f1-score": 0.8611704385789616,
+            "support": 132.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            22,
+            2,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            12,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            27,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            30
+          ]
+        ]
+      },
+      "new_errors_among_baseline_correct": {
+        "count": 0,
+        "total": 114,
+        "rate": 0.0
+      }
+    }
+  }
+}
